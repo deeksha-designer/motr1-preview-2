@@ -30,8 +30,8 @@ if (stage && slides.length) {
     slides.forEach((slide, index) => {
       const raw = index * stride - progress;
       const x = ((raw + half) % cycle + cycle) % cycle - half;
-      const angle = Math.max(-27, Math.min(27, -x / stage.clientWidth * 52));
-      const depth = -Math.min(140, Math.abs(x) * .12);
+      const angle = Math.max(-38, Math.min(38, -x / stage.clientWidth * 76));
+      const depth = -Math.min(220, Math.abs(x) * .19);
       slide.style.transform = `translate3d(calc(-50% + ${x}px),-50%,${depth}px) rotateY(${angle}deg)`;
       slide.style.opacity = Math.abs(x) > visible ? '0' : '1';
     });

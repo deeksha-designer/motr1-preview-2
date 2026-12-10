@@ -12,7 +12,8 @@ The location search returns the single published Faridabad workshop. The service
 
 - Hero video: [Pavel Danilyuk's car polishing footage on Pexels](https://www.pexels.com/video/close-up-video-of-a-man-polishing-the-side-of-the-car-6158135/), provided under the [Pexels free license](https://www.pexels.com/license/). The local copy is `assets/car-detailing-polish.mp4`.
 - Marque marks: locally stored copies of BMW, Audi, Mercedes-Benz, Bentley and Rolls-Royce marks from Wikimedia Commons, plus a high-resolution Porsche crest from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Porsche-seeklogo.svg). The marks are trademarks of their owners and are shown to identify the marques MOTR1 lists for service.
-- Workshop, service and gallery photos: MOTR1's public image host. Transparent car illustrations in `assets/` are visual placeholders, not photographs of customer cars.
+- Existing service and finder photos: MOTR1's public image host. Additional distinct automotive photographs in `assets/stock/` come from [Pexels](https://www.pexels.com/license/); their photo IDs are the local filenames. The BMW timeline cutout was made by removing the background from a [CC0 photograph of a BMW M4](https://commons.wikimedia.org/wiki/File:BMW_M4_Coup%C3%A9_(F82)_front.JPG). Other marque cutouts remain illustrative vehicle assets and are not photographs of customer cars.
+- The WhatsApp link uses the phone number published on [MOTR1's contact page](https://www.motr1.com/contact-us/). The business's WhatsApp account status has not been independently confirmed.
 - The About section describes the listed services, six marques and the enquiry process without performance claims.
 
 Customer quotations are reproduced from MOTR1's published site. Public contact details and opening hours should be reconfirmed before production use.
