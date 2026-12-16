@@ -112,18 +112,15 @@ html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#fff}
 #brand-heading-logo{display:block;width:auto;max-width:min(250px,80%);height:90px;object-fit:contain}
 @media(max-width:600px){#brand-title{min-height:76px}#brand-heading-logo{height:70px;max-width:72%}}
 
-/* Reveal the incoming section colour behind its content as it enters view. */
-@supports (animation-timeline: view(block)) {
-  .services,.brands-showcase,.work,.faq{position:relative;isolation:isolate}
-  .services{background:#fff!important}
-  .brands-showcase{background:#000!important}
-  .work{background:#fff!important}
-  .faq{background:#000!important}
-  .services::before,.brands-showcase::before,.work::before,.faq::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:inset(0 50%);animation:sectionColorReveal linear both;animation-timeline:view(block);animation-range:entry 0% entry 18%}
-  .services::before,.work::before{background:#000}
-  .brands-showcase::before,.faq::before{background:#fff}
-  .services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{position:relative;z-index:1;animation:sectionContentReveal linear both;animation-timeline:view(block);animation-range:entry 10% entry 22%}
-  @keyframes sectionColorReveal{to{clip-path:inset(0 0)}}
-  @keyframes sectionContentReveal{from{opacity:0}to{opacity:1}}
-}
-@media(prefers-reduced-motion:reduce){.services,.work{background:#000!important}.brands-showcase,.faq{background:#fff!important}.services::before,.brands-showcase::before,.work::before,.faq::before{display:none}.services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{animation:none!important}}
+/* A single fixed canvas supplies every editorial section's colour. */
+body{--scene-base:#fff;--scene-incoming:#fff;--scene-clip:50%;background:#fff}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{background:var(--scene-base)}
+body::after{background:var(--scene-incoming);clip-path:inset(0 var(--scene-clip));will-change:clip-path}
+main,.footer{position:relative;z-index:1}
+.finder,.services,.brands-showcase,.about,.work,.testimonials,.insights,.faq{background:transparent!important}
+.service-controls{background:transparent!important;margin-inline:0!important}
+.service-controls .btn-primary,.services .service-controls .btn-primary{background:#fff;color:#000}
+.services::before,.brands-showcase::before,.work::before,.faq::before{display:none!important}
+.services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{animation:none!important}
+@media(prefers-reduced-motion:reduce){body::after{display:none}.finder,.brands-showcase,.about,.faq{background:#fff!important}.services,.work,.testimonials,.insights{background:#000!important}}
