@@ -16,3 +16,7 @@ const serviceCards=[...document.querySelectorAll('.service-card')];for(let i=0;i
 
 const reviewTrack=one('#review-stage');let reviewOffset=0,reviewLast=0;function glideReviews(now){if(reviewLast&&reviewTrack&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const first=reviewTrack.querySelector('.review-card');if(first){const stride=first.getBoundingClientRect().width+22;reviewOffset=(reviewOffset+Math.min(now-reviewLast,50)*.025)%(stride*3);reviewTrack.style.transform='translate3d('+-reviewOffset+'px,0,0)'}}reviewLast=now;requestAnimationFrame(glideReviews)}requestAnimationFrame(glideReviews);
 clearInterval(reviewTimer);
+
+// One responsive arrow action per service card.
+all('.service-card .btn').forEach(link=>{link.classList.add('service-action');link.innerHTML='<span>Enquire now</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>'});
+one('.brand-active-logo')?.append(one('#brand-title'));
