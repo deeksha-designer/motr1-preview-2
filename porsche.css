@@ -61,7 +61,7 @@ html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#fff}
 .brands-showcase{background:#fff!important;color:#111!important}.brand-layout{grid-template-columns:minmax(0,45%) minmax(0,55%);align-items:center;min-height:700px}.brand-copy>h2{grid-column:1/-1;grid-row:1;margin-bottom:14px;text-align:center}.brand-intro{grid-column:1/-1!important;grid-row:2!important;max-width:none!important;min-height:0!important;margin:0 0 42px!important;text-align:center;color:#555!important;font-size:16px!important}.brand-select{grid-column:1/-1;grid-row:3;display:block!important;width:100%!important;max-width:none;overflow:hidden!important;margin:0 0 58px!important;padding:0;border:0}.brand-logo-track{display:flex;align-items:center;gap:22px;width:max-content;animation:brandLogos 32s linear infinite}.brand-select:hover .brand-logo-track,.brand-select:focus-within .brand-logo-track{animation-play-state:paused}.brand-select button,.brand-logo-copy{flex:0 0 180px!important;width:180px;height:92px!important;display:grid!important;place-items:center;padding:8px 20px!important;border:0!important;background:none!important}.brand-select button img,.brand-logo-copy img{width:100%;height:100%;max-height:76px;object-fit:contain;filter:none}.brand-select button[aria-selected=true]{box-shadow:inset 0 -2px #111}.brand-select button:hover{opacity:.65}.brand-active-logo{display:none}.brand-copy h3#brand-title{grid-column:1;grid-row:4;position:static!important;clip:auto!important;overflow:visible!important;width:auto!important;height:auto!important;white-space:normal!important;font-size:clamp(30px,3vw,45px);line-height:1.2;margin:0 0 16px}.brand-copy>p#brand-description{grid-column:1;grid-row:5;max-width:460px;margin:0 0 24px}.brand-controls{grid-column:1;grid-row:6}.brand-copy>.btn{grid-column:1;grid-row:7}.brand-visual{grid-column:2;grid-row:4/8}.brand-visual img{object-position:center}@keyframes brandLogos{to{transform:translateX(calc(-50% - 11px))}}
 
 /* Full-bleed, fixed workshop image on desktop */
-.contact{background:#000 url('assets/stock/36281956.jpg') center / cover fixed!important}.contact-background img{display:none}.contact-background{pointer-events:none}.contact-background:after{background:rgba(0,0,0,.5)}
+.contact{background:#000 url('assets/india/motr1-gallery-02.jpeg') center / cover fixed!important}.contact-background img{display:none}.contact-background{pointer-events:none}.contact-background:after{background:rgba(0,0,0,.5)}
 
 /* The viewport clips the carousel; the track itself moves as a single row. */
 .testimonials .container{overflow:visible}.testimonials .review-stage,.review-stage#review-stage{display:block!important;width:100%;max-width:100%;overflow:hidden!important;transform:none!important}.review-track{display:flex;flex-flow:row nowrap;align-items:stretch;gap:22px;width:max-content;will-change:transform}.review-track .review-card{flex:0 0 calc((100vw - 2 * var(--edge) - 44px)/3);width:calc((100vw - 2 * var(--edge) - 44px)/3);height:440px;min-height:440px;display:flex;flex-direction:column;gap:0;padding:32px 30px;overflow:visible}.review-card .quote-mark{font-size:40px;line-height:1}.review-card blockquote{flex:1;margin:20px 0 20px;font-size:clamp(17px,1.35vw,21px);line-height:1.48}.review-card>div.review-author{display:flex;flex-direction:row;align-items:center;gap:14px;flex:none;width:100%;padding-top:17px;border-top:1px solid #d6d7d8}.review-avatar{width:48px;height:48px;flex:none}.review-card .review-person{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.review-person strong,.review-person span{line-height:1.35}.review-stars{color:#9c2933!important}
@@ -101,5 +101,29 @@ html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#fff}
 @media(max-width:900px){.services-grid .service-row{flex-direction:column}.services-grid .service-card{width:100%;min-width:0;min-height:430px}}
 
 .brand-visual{position:relative}
-.brand-visual #brand-logo{position:absolute;z-index:2;top:12px;right:12px;width:82px!important;height:82px!important;max-height:82px!important;object-fit:contain!important;filter:none!important;mix-blend-mode:normal!important}
-@media(max-width:600px){.brand-visual #brand-logo{width:56px!important;height:56px!important;max-height:56px!important}}
+
+/* The script groups the six cards in pairs. Each pair occupies one full row. */
+.services-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;width:100%}
+.services-grid .service-row{display:flex;gap:36px;min-width:0;width:100%}
+.services-grid .service-card,.services-grid .service-card:last-child{flex:1 1 0;grid-column:auto;min-width:0;min-height:660px}
+@media(max-width:900px){.services-grid .service-row{flex-direction:column}.services-grid .service-card,.services-grid .service-card:last-child{width:100%;min-height:440px}}
+
+#brand-title{display:flex;align-items:center;justify-content:center;width:100%;min-height:100px}
+#brand-heading-logo{display:block;width:auto;max-width:min(250px,80%);height:90px;object-fit:contain}
+@media(max-width:600px){#brand-title{min-height:76px}#brand-heading-logo{height:70px;max-width:72%}}
+
+/* Reveal the incoming section colour behind its content as it enters view. */
+@supports (animation-timeline: view(block)) {
+  .services,.brands-showcase,.work,.faq{position:relative;isolation:isolate}
+  .services{background:#fff!important}
+  .brands-showcase{background:#000!important}
+  .work{background:#fff!important}
+  .faq{background:#000!important}
+  .services::before,.brands-showcase::before,.work::before,.faq::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:inset(0 50%);animation:sectionColorReveal linear both;animation-timeline:view(block);animation-range:entry 0% entry 18%}
+  .services::before,.work::before{background:#000}
+  .brands-showcase::before,.faq::before{background:#fff}
+  .services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{position:relative;z-index:1;animation:sectionContentReveal linear both;animation-timeline:view(block);animation-range:entry 10% entry 22%}
+  @keyframes sectionColorReveal{to{clip-path:inset(0 0)}}
+  @keyframes sectionContentReveal{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){.services,.work{background:#000!important}.brands-showcase,.faq{background:#fff!important}.services::before,.brands-showcase::before,.work::before,.faq::before{display:none}.services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{animation:none!important}}
