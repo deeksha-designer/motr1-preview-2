@@ -121,6 +121,8 @@ main,.footer{position:relative;z-index:1}
 .finder,.services,.brands-showcase,.about,.work,.testimonials,.insights,.faq{background:transparent!important}
 .service-controls{background:transparent!important;margin-inline:0!important}
 .service-controls .btn-primary,.services .service-controls .btn-primary{background:#fff;color:#000}
+.review-avatar{overflow:hidden;background:#292b2e!important}
+.review-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .services::before,.brands-showcase::before,.work::before,.faq::before{display:none!important}
 .services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{animation:none!important}
 @media(prefers-reduced-motion:reduce){body::after{display:none}.finder,.brands-showcase,.about,.faq{background:#fff!important}.services,.work,.testimonials,.insights{background:#000!important}}
