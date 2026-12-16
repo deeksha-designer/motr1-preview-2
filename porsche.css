@@ -126,3 +126,9 @@ main,.footer{position:relative;z-index:1}
 .services::before,.brands-showcase::before,.work::before,.faq::before{display:none!important}
 .services>.container,.brands-showcase>.container,.work>.container,.work>.curved-stage,.faq>.container{animation:none!important}
 @media(prefers-reduced-motion:reduce){body::after{display:none}.finder,.brands-showcase,.about,.faq{background:#fff!important}.services,.work,.testimonials,.insights{background:#000!important}}
+/* Restored logo marquee. app.js repeats both complete cycles for a seamless loop. */
+.brand-marquee{background:#fff;overflow:hidden;display:flex;align-items:center;max-width:100vw}
+.brand-track{display:flex;flex:none;width:max-content;gap:0;animation:logoMarquee 36s linear infinite;will-change:transform}
+.brand-marquee:hover .brand-track{animation-play-state:running}
+@keyframes logoMarquee{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.brand-track{animation:none!important;will-change:auto}}
