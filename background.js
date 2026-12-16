@@ -52,13 +52,14 @@
     root.style.setProperty('--scene-base', base);
     root.style.setProperty('--scene-incoming', incoming);
     const inner = 50 * (1 - progress);
-    const outer = inner - 3;
+    const outer = inner - 30;
+    const eased = progress * progress * (3 - 2 * progress);
     root.style.setProperty('--scene-mask', `linear-gradient(90deg,transparent ${outer}%,#000 ${inner}%,#000 ${100 - inner}%,transparent ${100 - outer}%)`);
-    root.style.setProperty('--scene-overlay-opacity', progress > 0 ? '1' : '0');
+    root.style.setProperty('--scene-overlay-opacity', String(eased));
     for (const scene of scenes) scene.element.style.opacity = '1';
     if (!reducedMotion.matches && outgoingScene && incomingScene) {
-      outgoingScene.element.style.opacity = String(1 - progress);
-      incomingScene.element.style.opacity = String(progress);
+      outgoingScene.element.style.opacity = String(1 - Math.max(0, Math.min(1, (progress - .2) / .8)));
+      incomingScene.element.style.opacity = String(Math.max(0, Math.min(1, (progress - .4) / .6)));
     }
   }
 
