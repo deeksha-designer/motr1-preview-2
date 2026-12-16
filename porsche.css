@@ -99,3 +99,7 @@ html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#fff}
 .services h2,.work h2,.testimonials h2,.insights h2{color:#fff!important}
 .brands-showcase h2,.about h2,.faq h2{color:#111!important}
 @media(max-width:900px){.services-grid .service-row{flex-direction:column}.services-grid .service-card{width:100%;min-width:0;min-height:430px}}
+
+.brand-visual{position:relative}
+.brand-visual #brand-logo{position:absolute;z-index:2;top:12px;right:12px;width:82px!important;height:82px!important;max-height:82px!important;object-fit:contain!important;filter:none!important;mix-blend-mode:normal!important}
+@media(max-width:600px){.brand-visual #brand-logo{width:56px!important;height:56px!important;max-height:56px!important}}
