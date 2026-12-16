@@ -21,11 +21,13 @@
   function paint() {
     pending = false;
     const height = window.innerHeight || 1;
-    const windowStart = height;
-    const windowEnd = height * .08;
+    const windowStart = height * .52;
+    const windowEnd = height * .12;
     let base = scenes[0].color;
     let incoming = base;
     let progress = 0;
+    let outgoingScene = null;
+    let incomingScene = null;
 
     for (let index = 1; index < scenes.length; index++) {
       const previous = scenes[index - 1];
@@ -38,6 +40,8 @@
         base = previous.color;
         incoming = next.color;
         progress = amount;
+        outgoingScene = previous;
+        incomingScene = next;
         break;
       }
       base = next.color;
@@ -47,7 +51,15 @@
 
     root.style.setProperty('--scene-base', base);
     root.style.setProperty('--scene-incoming', incoming);
-    root.style.setProperty('--scene-clip', `${50 * (1 - progress)}%`);
+    const inner = 50 * (1 - progress);
+    const outer = inner - 3;
+    root.style.setProperty('--scene-mask', `linear-gradient(90deg,transparent ${outer}%,#000 ${inner}%,#000 ${100 - inner}%,transparent ${100 - outer}%)`);
+    root.style.setProperty('--scene-overlay-opacity', progress > 0 ? '1' : '0');
+    for (const scene of scenes) scene.element.style.opacity = '1';
+    if (!reducedMotion.matches && outgoingScene && incomingScene) {
+      outgoingScene.element.style.opacity = String(1 - progress);
+      incomingScene.element.style.opacity = String(progress);
+    }
   }
 
   function schedule() {

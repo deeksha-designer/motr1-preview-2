@@ -113,10 +113,10 @@ html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#fff}
 @media(max-width:600px){#brand-title{min-height:76px}#brand-heading-logo{height:70px;max-width:72%}}
 
 /* A single fixed canvas supplies every editorial section's colour. */
-body{--scene-base:#fff;--scene-incoming:#fff;--scene-clip:50%;background:#fff}
+body{--scene-base:#fff;--scene-incoming:#fff;--scene-mask:linear-gradient(90deg,transparent 50%,transparent 50%);--scene-overlay-opacity:0;background:#fff}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
 body::before{background:var(--scene-base)}
-body::after{background:var(--scene-incoming);clip-path:inset(0 var(--scene-clip));will-change:clip-path}
+body::after{background:var(--scene-incoming);opacity:var(--scene-overlay-opacity);-webkit-mask-image:var(--scene-mask);mask-image:var(--scene-mask);will-change:mask-image}
 main,.footer{position:relative;z-index:1}
 .finder,.services,.brands-showcase,.about,.work,.testimonials,.insights,.faq{background:transparent!important}
 .service-controls{background:transparent!important;margin-inline:0!important}
