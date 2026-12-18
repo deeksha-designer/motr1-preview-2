@@ -1,19 +1,11 @@
-# MOTR1 Preview 1
+# MOTR1 client preview
 
-This is the existing MOTR1 homepage preview. Run `node server.js` and open `http://127.0.0.1:4173/`. The site uses `index.html`, `styles.css`, `refinements.css`, `app.js`, `carousel3d.js`, and local files in `assets/`.
+Open `index.html` in a browser, or serve this folder with a local static server. The page is responsive and includes the requested sections in order: header, hero, find your service, our services, brands, about, our work, testimonials, insights and FAQs. A service enquiry and footer follow those sections.
 
-## Page and interactions
+The enquiry opens the visitor’s email application with a prepared message. It does not submit to a backend. The testimonial area intentionally uses a service promise with a note for verified client quotes. Insight cards point to MOTR1’s current blog until approved articles are supplied. Existing local preview imagery was reused for this design; workshop gallery images should be checked with the client before publication.
 
-The homepage includes a muted looping car-detailing video with a working Faridabad location search, locally hosted marque logos, desktop hover and click mega menus, mobile navigation, dependent service finder, seven service categories, selectable brand showcase, workshop story, automatically moving gallery, two-up testimonial slider, four-column Insights, FAQ, and email-based enquiry form.
+The revised visual direction uses Bentley as the main reference: centered brand navigation, an inset image hero with progress controls, black editorial sections, and photographic story panels. Apple informs the centered type and quiet black stage where there is no close Bentley section pattern. The palette is black, white, and MOTR1 red `#dd183b`.
 
-The location search returns the single published Faridabad workshop. The service finder routes the visitor to an enquiry and does not claim availability or diagnose a problem. The form prepares an email to `info@motr1.com`; the visitor must send it in their email app. MOTR1 confirms appointments directly.
+Three original unbranded automotive campaign images were generated for this preview and saved in `assets/generated/`. The workshop gallery images should be checked with the client before publication.
 
-## Media and claims
-
-- Hero video: [Pavel Danilyuk's car polishing footage on Pexels](https://www.pexels.com/video/close-up-video-of-a-man-polishing-the-side-of-the-car-6158135/), provided under the [Pexels free license](https://www.pexels.com/license/). The local copy is `assets/car-detailing-polish.mp4`.
-- Marque marks: locally stored copies of BMW, Audi, Mercedes-Benz, Bentley and Rolls-Royce marks from Wikimedia Commons, plus a high-resolution Porsche crest from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Porsche-seeklogo.svg). The marks are trademarks of their owners and are shown to identify the marques MOTR1 lists for service.
-- Existing service and finder photos: MOTR1's public image host. Additional distinct automotive photographs in `assets/stock/` come from [Pexels](https://www.pexels.com/license/); their photo IDs are the local filenames. The BMW timeline cutout was made by removing the background from a [CC0 photograph of a BMW M4](https://commons.wikimedia.org/wiki/File:BMW_M4_Coup%C3%A9_(F82)_front.JPG). Other marque cutouts remain illustrative vehicle assets and are not photographs of customer cars.
-- The WhatsApp link uses the phone number published on [MOTR1's contact page](https://www.motr1.com/contact-us/). The business's WhatsApp account status has not been independently confirmed.
-- The About section describes the listed services, six marques and the enquiry process without performance claims.
-
-Customer quotations are reproduced from MOTR1's published site. Public contact details and opening hours should be reconfirmed before production use.
+Latest revision: decorative section numbers and upward arrows have been removed. The finder is now a single premium search bar. Services use wide photographic stories, and the brands section uses a banner carousel with BMW, Audi, Mercedes-Benz, Porsche, Bentley and Rolls-Royce model imagery. Vehicle images in the brand carousel are presentation assets from the earlier workspace preview and should be cleared for final use.
