@@ -199,3 +199,46 @@ footer{background:#030303;padding:70px var(--gutter) 30px}
 @media(max-width:650px){.precision-glass[data-reveal].visible{transform:translateY(-50%)}}
 @media(max-width:900px){.button,.finder-form .button,.contact form .button{height:48px;min-height:48px}}
 @media(max-width:650px){.button,.hero-caption .button,.finder-form .button,.contact form .button{height:44px;min-height:44px}}
+/* Full-bleed hero and calibrated type scale */
+:root{--section-title:clamp(35px,3.55vw,58px);--section-gap:clamp(64px,7vw,104px)}
+.section-space{padding-block:var(--section-gap)}
+h2,.precision h2,.faq-content h2,.contact-panel h2{font-size:var(--section-title);line-height:1.12;font-weight:300;letter-spacing:-.025em}
+.hero{width:100%;height:clamp(640px,100svh,850px);min-height:0;padding:0;isolation:auto;background:#080808}
+.hero-frame{width:100%;height:100%;min-height:0;max-height:none}
+.hero-image{object-position:center 54%}
+.hero-vignette{background:linear-gradient(180deg,#0008,transparent 28%,transparent 52%,#000b 100%)}
+.hero-topline{left:var(--gutter);right:var(--gutter);top:155px}
+.hero-caption{left:var(--gutter);right:var(--gutter);bottom:7%;grid-template-columns:minmax(260px,.9fr) minmax(230px,1fr) auto auto}
+.hero-caption h1{font-size:clamp(44px,4vw,68px);line-height:1.02}
+.hero-caption p{font-size:clamp(16px,1.25vw,19px)}
+.site-header{height:124px}
+.site-header .brand-mark img{width:78px;height:78px}
+.intro{font-size:clamp(17px,1.25vw,19px)}
+.kicker{margin-bottom:16px}
+.finder .intro{margin-bottom:38px}
+.services .intro{margin-bottom:42px}
+.portrait-rail,.work-rail,.insight-rail,.testimonial-rail{overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain}
+.portrait-card,.work-rail figure,.insight-rail a,.testimonial-slide{scroll-snap-align:none}
+.portrait-card{height:clamp(500px,39vw,650px);flex-basis:clamp(285px,24vw,410px)}
+.precision{height:clamp(600px,53vw,760px)}
+.precision-glass{padding:clamp(36px,4vw,58px);width:min(540px,42vw)}
+.brand-stage{height:clamp(470px,40vw,600px);margin-top:65px}
+.brand-nav{margin-top:34px}
+.about-panel{min-height:0;margin-top:48px;padding:clamp(32px,4vw,55px);gap:clamp(22px,3vw,42px)}
+.about-visual{height:clamp(400px,34vw,520px)}
+.about-description h3{font-size:clamp(29px,2.5vw,43px)}
+.work-rail{margin-top:48px}
+.work-rail img{height:clamp(380px,31vw,490px)}
+.testimonial-rail{margin-top:42px}
+.testimonial-slide{min-height:360px}
+.insight-rail{margin-top:50px}
+.insight-rail img{height:clamp(300px,27vw,380px)}
+.faqs{min-height:680px}
+.contact{min-height:860px}
+.contact-panel{padding:50px 65px}
+footer{padding-top:55px}
+@media(max-width:1250px){:root{--section-title:clamp(35px,4vw,49px);--section-gap:75px}.hero{height:clamp(620px,86svh,760px)}.hero-caption{grid-template-columns:1fr 1fr;gap:14px}.hero-caption .button{grid-row:auto;justify-self:start}.hero-topline{top:130px}.about-panel{grid-template-columns:210px 1fr}.brand-stage{width:74vw}}
+@media(max-width:900px){:root{--gutter:28px;--section-gap:68px}.site-header{height:90px}.hero{height:min(720px,90svh)}.hero-topline{top:115px}.hero-caption{display:block}.hero-caption h1{max-width:600px}.hero-caption p{margin:12px 0 18px}.hero-caption .button{margin-right:8px}.brand-stage{height:480px}.precision-glass{width:min(500px,62vw)}.about-panel{grid-template-columns:200px 1fr}.about-visual{height:430px}.contact{min-height:780px}}
+@media(max-width:650px){:root{--gutter:20px;--section-title:clamp(32px,8.7vw,42px);--section-gap:58px}.site-header{height:75px}.site-header .brand-mark img{width:62px;height:62px}.hero{height:min(670px,90svh);min-height:570px}.hero-image{object-position:52% center}.hero-topline{top:100px;left:var(--gutter);right:var(--gutter)}.hero-caption{bottom:8%;left:var(--gutter);right:var(--gutter)}.hero-caption h1{font-size:clamp(39px,10.5vw,48px)}.hero-caption p{font-size:16px}.portrait-card{height:465px;flex-basis:76vw}.precision{height:600px}.precision-glass{width:auto;padding:28px}.brand-stage{height:350px;margin-top:38px}.about-panel{padding:20px}.about-visual{height:290px}.about-description h3{font-size:31px}.work-rail img{height:290px}.testimonial-slide{min-height:315px}.insight-rail img{height:260px}.faq-image{height:260px}.contact{min-height:0;padding-block:60px}.contact-panel{padding:32px 22px}}
+@media(max-height:760px) and (min-width:901px){.hero{height:100svh;min-height:560px}.hero-topline{top:110px}.hero-caption{bottom:6%}.section-space{padding-block:66px}}
+@media(max-width:650px){.hero-image{object-position:65% center}}

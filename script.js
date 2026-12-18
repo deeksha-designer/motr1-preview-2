@@ -4,12 +4,12 @@ const menuButton=$('.menu-toggle'),mobileMenu=$('.mobile-menu');
 menuButton.addEventListener('click',()=>{const open=mobileMenu.hidden;mobileMenu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu')});
 $$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.hidden=true;menuButton.setAttribute('aria-expanded','false')}));
 const heroSlides=[
-  {src:'assets/stock/10162530.jpg',alt:'Blue grand touring coupe on a coastal road at dusk',title:'Every detail<br>drives us.',copy:'Considered care for the cars that move you.'},
+  {src:'assets/hero-pexels-33268786.jpg',alt:'Silver performance coupe in a dark garage',title:'Every detail<br>drives us.',copy:'Considered care for the cars that move you.'},
   {src:'assets/india/pexels-20051462.jpg',alt:'Blue grand touring coupe receiving a careful wash',title:'Care without<br>compromise.',copy:'A better standard for every journey.'},
   {src:'assets/india/motr1-gallery-02.jpeg',alt:'Silver grand touring coupe in a dark studio',title:'Made for the<br>drive ahead.',copy:'Precision from first inspection to final finish.'}
 ];
 let heroIndex=0;const heroImg=$('.hero-image');
-function showHero(index){heroIndex=(index+heroSlides.length)%heroSlides.length;const item=heroSlides[heroIndex];heroImg.style.opacity='0';setTimeout(()=>{heroImg.src=item.src;heroImg.alt=item.alt;$('.hero-caption h1').innerHTML=item.title;$('.hero-caption p').textContent=item.copy;$('.hero-atmosphere').style.setProperty('--hero-image',`url("${item.src}")`);heroImg.style.opacity='1'},220);$('.progress-line i').style.width=`${(heroIndex+1)/heroSlides.length*100}%`;}
+function showHero(index){heroIndex=(index+heroSlides.length)%heroSlides.length;const item=heroSlides[heroIndex];heroImg.style.opacity='0';setTimeout(()=>{heroImg.src=item.src;heroImg.alt=item.alt;$('.hero-caption h1').innerHTML=item.title;$('.hero-caption p').textContent=item.copy;heroImg.style.opacity='1'},220);$('.progress-line i').style.width=`${(heroIndex+1)/heroSlides.length*100}%`;}
 $('[data-hero-prev]').addEventListener('click',()=>showHero(heroIndex-1));
 $('[data-hero-next]').addEventListener('click',()=>showHero(heroIndex+1));
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,14 +18,15 @@ function initRail(name){
  const originals=[...rail.children];const gap=name==='work'?45:28;
  originals.forEach(item=>{const clone=item.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);rail.append(clone)});
  const step=()=>rail.firstElementChild.getBoundingClientRect().width+gap;
- const limit=()=>originals.length*step();let paused=false;
+ const limit=()=>originals.length*step();let paused=false;let inView=false;
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting},{threshold:.1}).observe(rail);
  const update=()=>{$('.rail-progress i',controls).style.width=`${Math.max(12,((rail.scrollLeft%limit())/limit())*100)}%`};
  const move=dir=>{const next=rail.scrollLeft+dir*step();if(next>=limit())rail.scrollTo({left:0,behavior:'instant'});else if(next<0)rail.scrollTo({left:limit()-step(),behavior:'instant'});else rail.scrollTo({left:next,behavior:reducedMotion.matches?'instant':'smooth'})};
  $('[data-prev]',controls).addEventListener('click',()=>move(-1));$('[data-next]',controls).addEventListener('click',()=>move(1));
  rail.addEventListener('mouseenter',()=>paused=true);rail.addEventListener('mouseleave',()=>paused=false);rail.addEventListener('focusin',()=>paused=true);rail.addEventListener('focusout',()=>paused=false);controls.addEventListener('mouseenter',()=>paused=true);controls.addEventListener('mouseleave',()=>paused=false);
  rail.addEventListener('scroll',()=>{if(rail.scrollLeft>=limit())rail.scrollLeft=0;update()},{passive:true});
  if(name==='work'&&innerWidth>900)rail.scrollLeft=step();update();
- setInterval(()=>{if(!paused&&!reducedMotion.matches&&document.visibilityState==='visible')move(1)},name==='testimonials'?6500:5200);
+ setInterval(()=>{if(inView&&!paused&&!reducedMotion.matches&&document.visibilityState==='visible')move(1)},name==='testimonials'?6500:5200);
 }['services','work','insights','testimonials'].forEach(initRail);
 const marques=[['BMW','assets/india/motr1-gallery-02.jpeg','bmw.svg'],['Audi','assets/audi.png','audi.svg'],['Mercedes-Benz','assets/motr1-gallery/motr1-gallery-07.jpg','mercedes.svg'],['Porsche','assets/motr1-gallery/motr1-gallery-05.jpg','porsche.svg'],['Bentley','assets/bentley.png','bentley.svg'],['Rolls-Royce','assets/india/motr1-gallery-01.jpeg','rolls-royce.svg']];
 let marqueIndex=0;const brandTrack=$('#brand-logo-track');
