@@ -19,6 +19,9 @@ const work=q('.work-grid');if(work){work.classList.add('cinematic-rail');control
 const insights=q('.insight-grid');if(insights){insights.classList.add('cinematic-rail');controls(q('#insights'),insights,'article')}
 // Apple-style customer statement. Existing text is labelled as the service promise rather than a fabricated review.
 const testimony=q('#testimonials');if(testimony){const badge=document.createElement('div');badge.className='customer-portrait';badge.innerHTML='<img src="assets/india/pexels-6870314.jpg" alt="MOTR1 service team">';q('.quote-mark',testimony)?.replaceWith(badge)}
+q('.testimonial-note')?.remove();
+q('.footer-bottom a[href="#top"]')?.remove();
+const logoRibbon=q('.brand-ribbon');if(logoRibbon){const track=document.createElement('div');track.className='brand-ribbon-track';while(logoRibbon.firstChild)track.append(logoRibbon.firstChild);const repeat=[...track.children].map(node=>node.cloneNode(true));repeat.forEach(node=>{node.setAttribute('aria-hidden','true');node.tabIndex=-1;node.addEventListener('click',()=>q(`#brand-tabs button[data-brand="${node.dataset.marque}"]`)?.click());track.append(node)});logoRibbon.append(track);logoRibbon.classList.add('is-moving');logoRibbon.addEventListener('mouseenter',()=>logoRibbon.classList.add('is-paused'));logoRibbon.addEventListener('mouseleave',()=>logoRibbon.classList.remove('is-paused'))}
 // Cadillac split FAQ, and glass enquiry panel.
 const faq=q('#faqs');if(faq){const visual=document.createElement('div');visual.className='faq-visual';visual.innerHTML='<img src="assets/generated/studio-front.png" alt="Luxury car in workshop">';q('.faq-layout',faq)?.prepend(visual)}
 const contact=q('#contact');if(contact)q('img',contact).src='assets/india/pexels-8985604.jpg';
