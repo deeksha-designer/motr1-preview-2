@@ -1,12 +1,12 @@
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const menuButton=$('.menu-toggle'),mobileMenu=$('.mobile-menu');
-menuButton.addEventListener('click',()=>{const open=mobileMenu.hidden;mobileMenu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu')});
-$$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.hidden=true;menuButton.setAttribute('aria-expanded','false')}));
+menuButton.addEventListener('click',()=>{const open=mobileMenu.hidden;mobileMenu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');menuButton.querySelector('i').className=open?'fa-solid fa-xmark':'fa-solid fa-bars'});
+$$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.querySelector('i').className='fa-solid fa-bars'}));
 const heroSlides=[
-  {src:'assets/hero-pexels-33268786.jpg',alt:'Silver performance coupe in a dark garage',title:'Every detail<br>drives us.',copy:'Considered care for the cars that move you.'},
-  {src:'assets/india/pexels-20051462.jpg',alt:'Blue grand touring coupe receiving a careful wash',title:'Care without<br>compromise.',copy:'A better standard for every journey.'},
-  {src:'assets/india/motr1-gallery-02.jpeg',alt:'Silver grand touring coupe in a dark studio',title:'Made for the<br>drive ahead.',copy:'Precision from first inspection to final finish.'}
+  {src:'images/banner 1.jpg',alt:'Silver performance coupe in a dark garage',title:'Every detail<br>drives us.',copy:'Considered care for the cars that move you.'},
+  {src:'images/banner 2.jpg',alt:'Blue grand touring coupe receiving a careful wash',title:'Care without<br>compromise.',copy:'A better standard for every journey.'},
+  {src:'images/banner 3.jpg',alt:'Dark Bentley grand touring coupe on a road',title:'Made for the<br>drive ahead.',copy:'Precision from first inspection to final finish.'}
 ];
 let heroIndex=0;const heroImg=$('.hero-image');
 function showHero(index){heroIndex=(index+heroSlides.length)%heroSlides.length;const item=heroSlides[heroIndex];heroImg.style.opacity='0';setTimeout(()=>{heroImg.src=item.src;heroImg.alt=item.alt;$('.hero-caption h1').innerHTML=item.title;$('.hero-caption p').textContent=item.copy;heroImg.style.opacity='1'},220);$('.progress-line i').style.width=`${(heroIndex+1)/heroSlides.length*100}%`;}
