@@ -1,0 +1,24 @@
+{
+  "name": "preview-2",
+  "version": "1.0.0",
+  "description": "Open `index.html` in a browser, or serve this folder with a local static server. The page is responsive and includes the requested sections in order: header, hero, find your service, our services, brands, about, our work, testimonials, insights and FAQs. A service enquiry and footer follow those sections.",
+  "scripts": {
+    "test:responsive": "node tests/responsive.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deeksha-designer/motr1-preview-2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/deeksha-designer/motr1-preview-2/issues"
+  },
+  "homepage": "https://github.com/deeksha-designer/motr1-preview-2#readme",
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@playwright/test": "^1.66.1"
+  }
+}
