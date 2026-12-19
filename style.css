@@ -331,3 +331,17 @@ p{line-height:1.5}
 /* A single content edge for contained sections and the footer */
 .about-panel{max-width:1748px}
 footer .contained{width:100%;max-width:1748px}
+/* Compact click-operated mega menu */
+.mega-menu{height:clamp(470px,62svh,610px);min-height:0;grid-template-columns:minmax(280px,26%) minmax(0,74%);transform:translateY(-7px);transition:opacity .25s var(--ease-luxe),transform .3s var(--ease-luxe),visibility .3s}
+.mega-links{padding:clamp(22px,2.1vw,36px) clamp(22px,2.2vw,42px) 22px var(--layout-gutter)}
+.mega-title{font-size:clamp(30px,2.6vw,45px);line-height:1.12;margin-bottom:clamp(22px,2.2vw,38px)}
+.mega-submenu a{min-height:clamp(45px,4.8vh,62px);padding-block:9px;font-size:clamp(15px,.95vw,17px)}
+.mega-feature{margin-top:0;height:100%}
+.mega-feature:after{inset:32% 0 0;background:linear-gradient(transparent,#0004 35%,#000c 100%)}
+.mega-feature-copy{bottom:clamp(24px,3vw,48px);left:8%;right:8%}
+.mega-feature-title{font-size:clamp(30px,2.8vw,48px);margin-bottom:10px}
+.mega-feature-description{max-width:590px;font-size:clamp(15px,1.05vw,18px);line-height:1.45;margin-bottom:18px}
+.mega-explore{min-height:43px;min-width:140px;font-size:13px}
+.mega-close{top:13px;right:22px;padding:9px 13px;background:#fffc;color:#111;backdrop-filter:blur(8px)}
+@media(max-width:1600px){.mega-menu{height:clamp(450px,62svh,560px)}}
+@media(max-height:700px) and (min-width:1351px){.mega-menu{height:calc(100svh - var(--header-height));overflow:auto}.mega-links{padding-top:18px}.mega-title{margin-bottom:15px}}

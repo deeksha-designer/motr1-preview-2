@@ -53,7 +53,12 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   for (const link of await page.locator('.site-header .nav-left a,.site-header .nav-right a:not(.nav-cta)').all()) {
     await link.hover();
+    if (await page.locator('.mega-menu').getAttribute('aria-hidden') !== 'true') failures.push(`menu opened on hover: ${await link.innerText()}`);
+    await link.click();
     await page.locator('.mega-menu.is-open').waitFor();
+    if (await page.locator('.mega-feature-title').innerText() !== await page.locator('.mega-submenu a').first().innerText()) failures.push(`initial menu feature mismatch: ${await link.innerText()}`);
+    const geometry = await page.evaluate(() => { const header=document.querySelector('.site-header').getBoundingClientRect(),menu=document.querySelector('.mega-menu').getBoundingClientRect(),image=document.querySelector('.mega-feature').getBoundingClientRect();return { gap:menu.top-header.bottom,height:menu.height,imageTop:image.top-menu.top }; });
+    if (Math.abs(geometry.gap)>1 || geometry.imageTop>1 || geometry.height>610) failures.push(`menu geometry: ${JSON.stringify(geometry)}`);
     if ((await link.getAttribute('href')) === '#about') await page.screenshot({ path: join(output, 'mega-menu-about.png'), animations: 'disabled' });
     const items = page.locator('.mega-submenu a');
     const count = await items.count();
@@ -68,11 +73,16 @@ try {
       const imageLoaded = await page.locator('.mega-image').evaluate(image => image.complete && image.naturalWidth > 0);
       if (!imageLoaded) failures.push(`menu image did not load: ${label}`);
     }
+    await link.click();
+    if (await page.locator('.mega-menu').getAttribute('aria-hidden') !== 'true') failures.push(`menu did not toggle closed: ${await link.innerText()}`);
   }
-  await page.locator('.site-header .nav-left a[href="#about"]').hover();
+  await page.locator('.site-header .nav-left a[href="#about"]').click();
   await page.locator('.mega-submenu a').first().hover();
   await page.waitForTimeout(360);
   if (await page.locator('.mega-menu').getAttribute('aria-hidden') !== 'false') failures.push('menu closed while pointer moved to submenu');
+  await page.mouse.click(10, 880);
+  if (await page.locator('.mega-menu').getAttribute('aria-hidden') !== 'true') failures.push('outside click did not close menu');
+  await page.locator('.site-header .nav-left a[href="#about"]').click();
   await page.locator('.mega-close').click();
   if (await page.locator('.mega-menu').getAttribute('aria-hidden') !== 'true') failures.push('menu did not close');
   await page.setViewportSize({ width: 390, height: 844 });
