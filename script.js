@@ -4,12 +4,12 @@ const menuButton=$('.menu-toggle'),mobileMenu=$('.mobile-menu');
 menuButton.addEventListener('click',()=>{const open=mobileMenu.hidden;mobileMenu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');menuButton.querySelector('i').className=open?'fa-solid fa-xmark':'fa-solid fa-bars'});
 $$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.querySelector('i').className='fa-solid fa-bars'}));
 const heroSlides=[
-  {src:'images/banner 1.jpg',alt:'Silver performance coupe in a dark garage',title:'Every detail<br>drives us.',copy:'Considered care for the cars that move you.'},
-  {src:'images/banner 2.jpg',alt:'Blue grand touring coupe receiving a careful wash',title:'Care without<br>compromise.',copy:'A better standard for every journey.'},
-  {src:'images/banner 3.jpg',alt:'Dark Bentley grand touring coupe on a road',title:'Made for the<br>drive ahead.',copy:'Precision from first inspection to final finish.'}
+  {src:'images/banner 1.jpg',alt:'Silver performance coupe in a dark garage',title:'Every detail<br>drives us.',copy:''},
+  {src:'images/banner 2.jpg',alt:'Blue grand touring coupe receiving a careful wash',title:'Care without<br>compromise.',copy:''},
+  {src:'images/banner 3.jpg',alt:'Dark Bentley grand touring coupe on a road',title:'Made for the<br>drive ahead.',copy:''}
 ];
 let heroIndex=0;const heroImg=$('.hero-image');
-function showHero(index){heroIndex=(index+heroSlides.length)%heroSlides.length;const item=heroSlides[heroIndex];heroImg.style.opacity='0';setTimeout(()=>{heroImg.src=item.src;heroImg.alt=item.alt;$('.hero-caption h1').innerHTML=item.title;$('.hero-caption p').textContent=item.copy;heroImg.style.opacity='1'},220);$('.progress-line i').style.width=`${(heroIndex+1)/heroSlides.length*100}%`;}
+function showHero(index){heroIndex=(index+heroSlides.length)%heroSlides.length;const item=heroSlides[heroIndex];heroImg.style.opacity='0';setTimeout(()=>{heroImg.src=item.src;heroImg.alt=item.alt;$('.hero-caption h1').innerHTML=item.title;heroImg.style.opacity='1'},220);$('.progress-line i').style.width=`${(heroIndex+1)/heroSlides.length*100}%`;}
 $('[data-hero-prev]').addEventListener('click',()=>showHero(heroIndex-1));
 $('[data-hero-next]').addEventListener('click',()=>showHero(heroIndex+1));
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,10 +28,10 @@ function initRail(name){
  if(name==='work'&&innerWidth>900)rail.scrollLeft=step();update();
  setInterval(()=>{if(inView&&!paused&&!reducedMotion.matches&&document.visibilityState==='visible')move(1)},name==='testimonials'?6500:5200);
 }['services','work','insights','testimonials'].forEach(initRail);
-const marques=[['BMW','assets/india/motr1-gallery-02.jpeg','bmw.svg'],['Audi','assets/audi.png','audi.svg'],['Mercedes-Benz','assets/motr1-gallery/motr1-gallery-07.jpg','mercedes.svg'],['Porsche','assets/motr1-gallery/motr1-gallery-05.jpg','porsche.svg'],['Bentley','assets/bentley.png','bentley.svg'],['Rolls-Royce','assets/india/motr1-gallery-01.jpeg','rolls-royce.svg']];
+const marques=[['BMW','assets/india/motr1-gallery-02.jpeg','bmw.svg'],['Audi','assets/audi.png','audi.svg'],['Mercedes-Benz','assets/mercedes.png','mercedes.svg'],['Porsche','assets/porsche.png','porsche.svg'],['Bentley','images/banner 2.jpg','bentley.svg'],['Rolls-Royce','assets/india/motr1-gallery-01.jpeg','rolls-royce.svg']];
 let marqueIndex=0;const brandTrack=$('#brand-logo-track');
-for(let pass=0;pass<2;pass++)marques.forEach(([name,,logo],i)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`Show ${name}`);button.dataset.index=i;if(pass)button.tabIndex=-1;button.innerHTML=`<img src="assets/logos/${logo}" alt="">`;button.addEventListener('click',()=>showMarque(i));brandTrack.append(button)});
-function showMarque(index){marqueIndex=(index+marques.length)%marques.length;const [name,src]=marques[marqueIndex],image=$('#brand-image');image.style.opacity='0';setTimeout(()=>{image.src=src;image.classList.toggle('cutout',['Audi','Bentley'].includes(name));image.alt=`${name} car`;$('#brand-name').textContent=name;$('.brands').style.setProperty('--brand-image',`url("${src}")`);image.style.opacity='1'},180);$$('#brand-logo-track button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===marqueIndex)))}
+marques.forEach(([name,,logo],i)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`Show ${name}`);button.dataset.index=i;button.dataset.brand=name;button.innerHTML=`<img src="assets/logos/${logo}" alt="">`;button.addEventListener('click',()=>showMarque(i));brandTrack.append(button)});
+function showMarque(index){marqueIndex=(index+marques.length)%marques.length;const [name,src]=marques[marqueIndex],image=$('#brand-image');image.style.opacity='0';setTimeout(()=>{image.src=src;image.classList.toggle('cutout',['Audi','Mercedes-Benz','Porsche'].includes(name));image.alt=`${name} car`;$('#brand-name').textContent=name;$('.brands').style.setProperty('--brand-image',`url("${src}")`);image.style.opacity='1'},180);$$('#brand-logo-track button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===marqueIndex)));const selected=brandTrack.children[marqueIndex],logoViewport=brandTrack.parentElement;const left=logoViewport.scrollLeft+selected.getBoundingClientRect().left-logoViewport.getBoundingClientRect().left-(logoViewport.clientWidth-selected.clientWidth)/2;logoViewport.scrollTo({left,behavior:reducedMotion.matches?'instant':'smooth'})}
 $('#brand-prev').addEventListener('click',()=>showMarque(marqueIndex-1));
 $('#brand-next').addEventListener('click',()=>showMarque(marqueIndex+1));
 showMarque(0);
