@@ -360,3 +360,6 @@ footer .contained{width:100%;max-width:1748px}
 @media(max-width:1600px){.mega-menu{height:auto}.mega-feature{height:clamp(450px,58svh,570px)}}
 @media(max-height:700px) and (min-width:1351px){.mega-menu{height:auto;overflow:visible}.mega-feature{height:max(430px,calc(100svh - var(--header-height) - 22px))}.mega-submenu a{min-height:55px}}
 @media(max-width:1350px){.mega-menu{display:none}}
+/* The Audi selector uses the supplied metallic logo. */
+.brand-logo-track [data-brand="Audi"] img{filter:grayscale(1) brightness(1.35)}
+.brand-nav .brand-logo-track [data-brand="Audi"] img{filter:grayscale(1) brightness(1.35)}
